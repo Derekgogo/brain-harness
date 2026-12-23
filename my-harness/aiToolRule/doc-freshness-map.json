@@ -1,0 +1,17 @@
+{
+  "$schema": "my-harness 代码/配置改动与文档章节映射（先只覆盖 my-harness 自己）",
+  "items": [
+    {
+      "source": "aiToolRule/memory-content-guard.ps1",
+      "documents": ["../AGENTS.md:8 记忆维护", "../记忆/memory.md:写入判据"]
+    },
+    {
+      "source": "aiToolRule/stop-hook-check.ps1",
+      "documents": ["../AGENTS.md:强制层", "../aiToolRule/README.md"]
+    },
+    {
+      "source": "aiToolRule/harness-structure-check.ps1",
+      "documents": ["../收件箱/模板.md:收工校验", "../aiToolRule/README.md"]
+    }
+  ]
+}

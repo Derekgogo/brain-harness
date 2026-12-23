@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{{KB_ROOT}}\\my-harness\\aiToolRule\\stop-hook-check.ps1\"",
+            "timeout": 60,
+            "statusMessage": "校验规则中枢结构"
+          }
+        ]
+      }
+    ]
+  }
+}

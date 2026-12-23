@@ -1,0 +1,11 @@
+.obsidian/
+_ai_sidecar/
+knowledge-workbench/data.js
+my-harness/aiToolRule/tools/channel-state/
+my-harness/aiToolRule/tools/dsh-runtime/
+my-harness/aiToolRule/tools/workbuddy-cli/
+*.tmp
+*.bak
+*.bak-*
+desktop.ini
+Thumbs.db
