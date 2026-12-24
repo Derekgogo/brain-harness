@@ -12,7 +12,7 @@
 
 ## 三类门禁（命中即生效）
 
-- **施工协作门禁**：默认单 AI 角色协作（编排/执行/审查），不要求 WorkBuddy、DeepSeek、GLM、Magpie。高风险任务先出协作门禁卡；审查者优先用新会话/子代理，做不到就标“同会话自查”，不能写成“独立审查”。只有用户明确要外部三方，或目标在 `.codex-orders` 下，才走 WorkBuddy → DeepSeek → GLM 正式闭环；缺工具只能写“本地通过，正式闭环未完成”。
+- **施工协作门禁**：默认单 AI 角色协作（编排/执行/审查），不要求 WorkBuddy、DeepSeek、GLM、Magpie。高风险任务先出协作门禁卡；审查者优先用新会话/子代理，做不到就标“同会话自查”，不能写成“独立审查”。只有用户明确要外部三方，或目标在 `.codex-orders` 下，才走 WorkBuddy → DeepSeek → GLM 正式闭环；多个 AI 时以 Codex 为主（编排/验收），没有 Codex 不启用外部三方；缺工具只能写“本地通过，正式闭环未完成”。
 - **临产门禁**：写临时产物前先跑 `{{KB_ROOT}}\my-harness\aiToolRule\ai-artifact-guard.ps1 -ProjectDir <项目> -TargetPath <目标>`，只有 `ALLOW` 能写；`ALLOW` 不授权改生产代码。收工跑 `{{KB_ROOT}}\my-harness\aiToolRule\ai-artifact-audit.ps1`，非 `CLEAN` 不算完成。
 - **错题门禁**：出错要落一条错题——只在本项目犯的写项目页 `## 坑与复发记录`，换项目还会犯的写 `记忆/corrections.md`；收件箱填“错题落位”，再跑 `{{KB_ROOT}}\my-harness\aiToolRule\harness-structure-check.ps1 -InboxFile <本周收件箱> -InboxDate <日期>`，非 `CLEAN` 不算完成。
   Stop 钩子（`~/.codex/hooks.json`）只要本回合提到或动过 `my-harness` 就跑一次结构校验，失败即退回续轮。
