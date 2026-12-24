@@ -7,9 +7,13 @@ echo ============================================
 echo.
 where node >nul 2>nul
 if errorlevel 1 (
-  echo [warn] Node.js not found. Install Node.js LTS from https://nodejs.org
-  echo        then double-click this file again.
-  echo.
+  if exist "%~dp0_tools\node\node.exe" (
+    set "PATH=%~dp0_tools\node;%PATH%"
+  ) else (
+    echo [warn] Node.js not found. Install Node.js LTS from https://nodejs.org
+    echo        then double-click this file again.
+    echo.
+  )
 )
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup.ps1"
 set "SETUP_EXIT=%errorlevel%"

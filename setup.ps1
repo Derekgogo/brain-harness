@@ -45,6 +45,12 @@ foreach ($file in $files) {
 }
 Write-Output ('[init] placeholders replaced in ' + $changed + ' file(s)')
 
+$localNode = Join-Path $KbRoot '_tools\node\node.exe'
+if (Test-Path -LiteralPath $localNode) {
+  $env:Path = (Split-Path -Parent $localNode) + ';' + $env:Path
+  Write-Output ('[init] using local node: ' + $localNode)
+}
+
 $node = Get-Command node -ErrorAction SilentlyContinue
 $buildExit = 0
 if ($node) {

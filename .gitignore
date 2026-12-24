@@ -1,5 +1,6 @@
 .obsidian/
 _ai_sidecar/
+_tools/node/
 knowledge-workbench/data.js
 my-harness/aiToolRule/tools/channel-state/
 my-harness/aiToolRule/tools/dsh-runtime/
